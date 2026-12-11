@@ -1,0 +1,63 @@
+# Стоп-краны Автостарта для Codex
+# forbidden: команда запрещена всегда. prompt: Codex спросит тебя перед каждой такой командой
+# Проверка: codex execpolicy check --pretty --rules .codex/rules/stop-krany.rules -- git push origin main
+
+# Стоп-кран 1: удаление
+prefix_rule(
+    pattern = [["rm", "rmdir", "unlink", "shred", "trash", "srm"]],
+    decision = "forbidden",
+    justification = "Стоп-кран: удалять можно только после «да» человека. Скажи ему, что хочешь удалить и зачем, удалит он сам",
+    match = ["rm -rf proba", "rm file.txt", "rmdir papka"],
+    not_match = ["rmx file", "ls -la"],
+)
+
+prefix_rule(
+    pattern = ["git", ["clean", "rm"]],
+    decision = "forbidden",
+    justification = "Стоп-кран: удаление файлов через git только после «да» человека",
+    match = ["git clean -fd", "git rm file.txt"],
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Стоп-кран: git reset --hard стирает несохранённую работу",
+    match = ["git reset --hard HEAD~1"],
+    not_match = ["git reset --soft HEAD~1"],
+)
+
+prefix_rule(
+    pattern = ["git", "branch", ["-D", "--delete"]],
+    decision = "forbidden",
+    justification = "Стоп-кран: удаление ветки только после «да» человека",
+    match = ["git branch -D old"],
+)
+
+# Стоп-кран 2: отправка наружу
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Стоп-кран: принудительная отправка затирает историю",
+    match = ["git push --force", "git push -f origin main"],
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Стоп-кран: отправка кода наружу только после «да» человека",
+    match = ["git push origin main"],
+)
+
+prefix_rule(
+    pattern = [["curl", "wget", "scp", "sftp", "rsync", "ssh", "gh", "vercel", "netlify"]],
+    decision = "prompt",
+    justification = "Стоп-кран: команда может отправить данные наружу, нужно «да» человека",
+    match = ["curl https://example.com", "ssh server", "gh pr create"],
+)
+
+prefix_rule(
+    pattern = [["npm", "pnpm", "yarn"], "publish"],
+    decision = "prompt",
+    justification = "Стоп-кран: публикация пакета только после «да» человека",
+    match = ["npm publish"],
+)

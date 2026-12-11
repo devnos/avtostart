@@ -1,0 +1,7 @@
+{
+  "userSettings": {
+    "allowAgentAccessNonWorkspaceFiles": true,
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "internetAccessPolicy": "AGENT_SETTING_POLICY_ALLOW"
+  }
+}

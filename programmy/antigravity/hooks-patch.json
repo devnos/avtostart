@@ -1,0 +1,13 @@
+{
+  "avtostart": {
+    "PreToolUse": [
+      { "matcher": "run_command|read_file", "hooks": [ { "type": "command", "command": "__STOP_KRANY__", "timeout": 15 } ] }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "__UROKI_PROMPT__", "timeout": 15 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "__UROKI_STOP__", "timeout": 15 }
+    ]
+  }
+}

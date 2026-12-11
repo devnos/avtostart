@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "additionalDirectories": ["__MOZG__"],
+    "deny": [
+      "Bash(rm *)", "Bash(rmdir *)", "Bash(unlink *)", "Bash(shred *)", "Bash(trash *)", "Bash(srm *)",
+      "Bash(find * -delete*)", "Bash(git clean *)", "Bash(git reset --hard*)",
+      "Bash(git push --force*)", "Bash(git push -f*)", "Bash(git push * --force*)", "Bash(git push * -f*)",
+      "Bash(git branch -D *)", "Bash(chmod 777 *)",
+      "PowerShell(Remove-Item *)", "PowerShell(Clear-Content *)", "PowerShell(git clean *)",
+      "PowerShell(git reset --hard*)", "PowerShell(git push --force*)", "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)", "PowerShell(git branch -D *)",
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/.env)", "Read(./**/.env.*)",
+      "Read(./**/*.pem)", "Read(./**/*.key)", "Read(./**/credentials.json)"
+    ],
+    "ask": [
+      "Bash(git push *)", "Bash(npm publish *)", "Bash(curl *)", "Bash(wget *)", "Bash(scp *)", "Bash(sftp *)",
+      "Bash(rsync *)", "Bash(ssh *)", "Bash(gh *)", "Bash(vercel *)", "Bash(netlify *)", "Bash(firebase deploy*)",
+      "PowerShell(git push *)", "PowerShell(npm publish *)", "PowerShell(Invoke-WebRequest *)",
+      "PowerShell(Invoke-RestMethod *)", "PowerShell(curl *)", "PowerShell(scp *)", "PowerShell(ssh *)",
+      "PowerShell(gh *)", "PowerShell(vercel *)", "PowerShell(netlify *)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "__UROKI_PROMPT__", "timeout": 15 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "__UROKI_STOP__", "timeout": 15 } ] }
+    ]
+  }
+}
