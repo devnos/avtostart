@@ -155,6 +155,7 @@ ustanovit() {
   for h in uroki.sh uroki.ps1 stop-krany.sh stop-krany.ps1; do polozhit_nash "mozg/hooks/$h" "$MOZG/hooks/$h"; done
   for f in ustanovit.sh ustanovit.ps1 sliyanie.js; do polozhit_nash "ustanovka/$f" "$MOZG/ustanovka/$f"; done
   polozhit_nash README.md "$MOZG/ustanovka/README.md"
+  polozhit_nash SKILL.md "$MOZG/ustanovka/SKILL.md"
 
   echo "=== Claude Code: $CLAUDE_DIR"
   blok_md "$CLAUDE_DIR/CLAUDE.md" programmy/claude/CLAUDE-blok.md

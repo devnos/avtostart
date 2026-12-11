@@ -177,6 +177,7 @@ function Ustanovit {
   foreach ($h in @('uroki.sh', 'uroki.ps1', 'stop-krany.sh', 'stop-krany.ps1')) { Polozhit-Nash "mozg/hooks/$h" (Join-Path $Mozg "hooks/$h") }
   foreach ($f in @('ustanovit.sh', 'ustanovit.ps1', 'sliyanie.js')) { Polozhit-Nash "ustanovka/$f" (Join-Path $Mozg "ustanovka/$f") }
   Polozhit-Nash 'README.md' (Join-Path $Mozg 'ustanovka/README.md')
+  Polozhit-Nash 'SKILL.md' (Join-Path $Mozg 'ustanovka/SKILL.md')
 
   Write-Output "=== Claude Code: $ClaudeDir"
   Blok-Md (Join-Path $ClaudeDir 'CLAUDE.md') 'programmy/claude/CLAUDE-blok.md'
