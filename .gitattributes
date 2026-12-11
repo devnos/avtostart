@@ -6,3 +6,4 @@
 *.json text eol=lf
 *.rules text eol=lf
 *.zip binary
+LICENSE text eol=lf
